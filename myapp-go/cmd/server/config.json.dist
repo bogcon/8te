@@ -1,0 +1,25 @@
+{
+    "app": {
+        "env": "dev",
+        "log_level": "DEBUG",
+        "db_dsn": {
+            "read": "root:rootPwd123@tcp(127.0.0.1:3310)/app?parseTime=true&readTimeout=15s&writeTimeout=20s&timeout=15s&appMaxOpenConns=1024&appMaxIdleConns=256&appConnMaxLifetime=60s",
+            "write": "root:rootPwd123@tcp(127.0.0.1:3310)/app?parseTime=true&readTimeout=15s&writeTimeout=20s&timeout=15s&appMaxOpenConns=1024&appMaxIdleConns=256&appConnMaxLifetime=60s"
+        },
+        "migrations": {
+            "db_dsn": "mysql://root:rootPwd123@tcp(127.0.0.1:3310)/app?readTimeout=10s&writeTimeout=30s&timeout=20s",
+            "source_url": "file://../../migrations"
+        },
+        "http_server": {
+            "address": ":8081",
+            "timeout": {
+                "idle": "1m",
+                "read": "10s",
+                "write": "15s"
+            }
+        },
+        "shutdown": {
+            "graceful_wait": "25s"
+        }
+    }
+}
